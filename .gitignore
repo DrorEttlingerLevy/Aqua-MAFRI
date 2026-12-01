@@ -1,0 +1,21 @@
+# Raw data and results never go to the public repo
+data/*
+!data/README.md
+outputs/*
+!outputs/.gitkeep
+
+# Private working copies of the original repos and paper
+_source/
+RELEASE_PLAN.md
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / editors
+.DS_Store
+.claude/
+.vscode/
+.idea/

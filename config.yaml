@@ -1,0 +1,70 @@
+# Aqua-MAFRI configuration.
+# All relative paths are resolved against the directory you run the scripts from
+# (normally the repository root). Every value can be overridden on the command line
+# with --set section.key=value, e.g. --set intensity.window_minutes=8
+
+paths:
+  wav_dir: data/raw_wav               # continuous multichannel recordings, one WAV per segment
+  template: data/template/bite_template.npy   # preprocessed bite template (see scripts/extract_template.py)
+  feeding_log: data/feeding_log.csv   # logged feeding times (columns: timestamp[,tank])
+  output_dir: outputs
+
+audio:
+  sample_rate: 48000                  # Hz; files with another rate are rejected
+  channels: [0, 1, 2, 3, 4, 5]        # zero-based channel indices to process
+  filename_format: "%Y%m%d%H%M%S"     # WAV stem -> recording start time
+  read_block_seconds: 60              # I/O block size when reading one channel
+
+# Channel -> tank mapping (2 hydrophones per tank in the paper).
+tanks:
+  "1": [0, 1]
+  "2": [2, 3]
+  "3": [4, 5]
+
+preprocessing:                        # Sec. 2.3, Table A.1
+  noise_ref_seconds: 1.0              # noise profile taken from the first second of each segment
+  stationary: true                    # stationary spectral gating (per-band mean + n_std * std)
+  n_std_thresh: 1.5                   # gating threshold in standard deviations
+  prop_decrease: 1.0
+  n_fft: 2048                         # STFT frame (Hann window)
+  hop_length: 512
+  highpass_hz: 2048                   # Butterworth cutoff
+  highpass_order: 5                   # zero-phase (filtfilt)
+
+matched_filter:                       # Sec. 2.4
+  block_average: 1000                 # mean over non-overlapping blocks -> 48 Hz
+
+intensity:                            # Eq. 4, Table A.1
+  window_minutes: 10
+  step_seconds: 6
+  threshold: 0.01
+
+events:                               # Sec. 2.5
+  search_before_minutes: 10           # look for the intensity peak in [t - before, t + after]
+  search_after_minutes: 30            # around each logged feeding time t
+  experiment_start: null              # "YYYY-MM-DD"; null = date of the first logged feeding
+
+validation:                           # Sec. 2.5, Table A.2
+  features: [time_since_prev_min, age_days, time_of_day_h]
+  target: label_norm                  # label_norm (daily-normalised) or label_raw
+  test_size: 0.2
+  cv_folds: 10
+  random_state: 42
+  grids:
+    random_forest:
+      n_estimators: [50, 100, 200]
+      max_depth: [null, 5, 10, 20]
+      min_samples_split: [2, 5, 10]
+    xgboost:
+      n_estimators: [50, 100, 200]
+      max_depth: [3, 5, 10]
+      learning_rate: [0.01, 0.1, 0.2]
+      subsample: [0.8, 1.0]
+
+tuning:                               # Fig. 7 ROC-AUC grid search
+  window_minutes: [5, 7, 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 50, 60, 75, 90]
+  thresholds: [0.01, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]
+  feeding_duration_minutes: 15        # windows ending inside [t, t + duration] count as positives
+
+figures:
+  dpi: 200

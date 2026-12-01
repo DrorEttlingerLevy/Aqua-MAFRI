@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aqua-MAFRI: Matched-Filter Feeding Intensity</title>
+  <meta name="description" content="Project page for 'Optimized aquaculture feeding through matched-filter audio signal processing and machine learning' (Computers and Electronics in Agriculture, 2026).">
+  <meta property="og:title" content="Optimized aquaculture feeding through matched-filter audio signal processing and machine learning">
+  <meta property="og:description" content="Listening to gilthead seabream bites to quantify feeding intensity as a continuous signal.">
+  <meta property="og:image" content="static/images/fig1_workflow.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b3d6b'/%3E%3Cpath d='M8 36c6-8 12-8 18 0s12 8 18 0 10-8 14-4' stroke='%2366e0ff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<a class="skip" href="#tldr">Skip to content</a>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="wrap hero-inner">
+    <p class="venue">Computers and Electronics in Agriculture · Vol. 243 · 2026</p>
+    <h1>Optimized aquaculture feeding through matched-filter audio signal processing and machine learning</h1>
+
+    <ul class="authors">
+      <li>Dror Ettlinger-Levy<sup>1</sup></li>
+      <li>Shai Kendler<sup>1</sup></li>
+      <li>Iris Meiri Ashkenazi<sup>2</sup></li>
+      <li>Shay Tal<sup>2,*</sup></li>
+      <li>Barak Fishbain<sup>1,*</sup></li>
+    </ul>
+    <ul class="affils">
+      <li><sup>1</sup> Technion – Israel Institute of Technology, Faculty of Civil and Environmental Engineering, Haifa</li>
+      <li><sup>2</sup> Israel Oceanographic &amp; Limnological Research, National Center for Mariculture, Eilat</li>
+      <li class="note"><sup>*</sup> Corresponding authors, equal contribution</li>
+    </ul>
+
+    <nav class="buttons" aria-label="Paper links">
+      <a class="btn" href="https://www.sciencedirect.com/science/article/pii/S0168169926000074" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z M14 2v6h6" /></svg>Paper</a>
+      <a class="btn" href="https://fishbain.net.technion.ac.il/files/2025/07/Optimized-Aquaculture-Feeding-Through-Matched-Filter-Audio-Signal-Processing-and-Machine-Learning.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" /></svg>PDF</a>
+      <!-- TODO: replace with the public repository URL -->
+      <a class="btn" href="https://github.com/USERNAME/aqua-mafri" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" /></svg>Code</a>
+      <a class="btn" href="#bibtex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H7zM7 11c0 3-1 5-3 6M15 7h4v4h-4zM15 11c0 3-1 5-3 6" /></svg>BibTeX</a>
+    </nav>
+
+    <figure class="hero-media">
+      <!-- When ready: replace the placeholder div with
+           <video autoplay muted loop playsinline poster="static/images/video1_poster.jpg">
+             <source src="static/videos/video1_audio_matched_filter.mp4" type="video/mp4">
+           </video> -->
+      <div class="placeholder ratio-16x9" role="img" aria-label="Placeholder for video 1">
+        <span class="ph-tag">VIDEO 1</span>
+        <strong>TO BE CONTINUED – VIDEO 1 goes here</strong>
+        <span>Looping muted autoplay: hydrophone audio playing with the matched-filter response beside it</span>
+        <code>static/videos/video1_audio_matched_filter.mp4</code>
+      </div>
+    </figure>
+  </div>
+  <svg class="wave wave-bottom" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,64 C180,110 360,10 540,48 C720,86 900,120 1080,80 C1260,40 1350,60 1440,72 L1440,120 L0,120 Z" />
+  </svg>
+</header>
+
+<main>
+
+<!-- ============ TL;DR ============ -->
+<section id="tldr" class="section light">
+  <div class="wrap">
+    <h2 class="eyebrow">TL;DR</h2>
+    <p class="tldr">One recorded seabream bite, used as a matched filter over 19 days of hydrophone audio, turns raw sound into a continuous feeding-intensity signal. Fish age, time of day and time since the last feeding explain about 89% of its variation.</p>
+    <div class="stats">
+      <div class="stat">
+        <span class="num">0.896</span>
+        <span class="lbl">cross-validated R² (Random Forest &amp; XGBoost)</span>
+      </div>
+      <div class="stat">
+        <span class="num">16×</span>
+        <span class="lbl">higher SNR for the bite template than for random templates</span>
+      </div>
+      <div class="stat">
+        <span class="num">10<sup>8</sup>→1</span>
+        <span class="lbl">raw samples per feeding event reduced to one intensity value</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LISTEN ============ -->
+<section id="listen" class="section light alt">
+  <svg class="wave wave-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,36 L1440,0 L0,0 Z" />
+  </svg>
+  <div class="wrap two-col">
+    <div>
+      <h2>Listen to a bite</h2>
+      <p>When a gilthead seabream (<em>Sparus aurata</em>) bites a sinking pellet, it makes a short, sharp click. Most of its energy sits around <strong>4.5 kHz</strong> (peak power at 4462 Hz, spectral centroid at 5138 Hz), and it decays within about 80 ms. This single click is the template the matched filter searches for.</p>
+      <div class="audio-card">
+        <!-- When ready: <audio controls preload="none" src="static/audio/bite_template.wav"></audio> -->
+        <div class="placeholder slim" role="img" aria-label="Placeholder for bite audio">
+          <span class="ph-tag">AUDIO</span>
+          <strong>TO BE CONTINUED – bite audio goes here</strong>
+          <code>static/audio/bite_template.wav</code>
+        </div>
+      </div>
+      <p class="small">Tip: use headphones. The click is quiet and high-pitched.</p>
+    </div>
+    <figure>
+      <!-- When ready: <img src="static/images/bite_template_waveform.png" alt="Waveform of the gilthead seabream bite template"> -->
+      <div class="placeholder ratio-16x9" role="img" aria-label="Placeholder for template waveform">
+        <span class="ph-tag">IMAGE</span>
+        <strong>TO BE CONTINUED – bite template waveform goes here</strong>
+        <code>static/images/bite_template_waveform.png</code>
+      </div>
+      <figcaption>Time-domain waveform of the single bite used as the matched-filter template.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ PIPELINE ============ -->
+<section id="pipeline" class="section deep">
+  <svg class="wave wave-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,30 C200,70 420,0 700,40 C980,80 1180,10 1440,44 L1440,0 L0,0 Z" />
+  </svg>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lede">Click a step to see what happens to the signal.</p>
+
+    <div class="steps" role="tablist" aria-label="Pipeline steps">
+      <button role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true"><span class="n">1</span>Acquisition</button>
+      <button role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1"><span class="n">2</span>Preprocessing</button>
+      <button role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1"><span class="n">3</span>Matched filter + sliding window</button>
+      <button role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1"><span class="n">4</span>Regression validation</button>
+    </div>
+
+    <div class="panels">
+      <article class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+        <div class="placeholder ratio-16x9 dark" role="img" aria-label="Placeholder for acquisition figure">
+          <span class="ph-tag">IMAGE · STEP 1</span>
+          <strong>TO BE CONTINUED – acquisition figure goes here</strong>
+          <code>static/images/step1_acquisition.jpg</code>
+        </div>
+        <div class="caption">
+          <h3>Continuous passive acoustics</h3>
+          <p>Three flow-through tanks, each holding 30 seabream, with two AS-1 hydrophones per tank. A Zoom F8n Pro recorded continuously for <strong>19 days</strong> at 48 kHz and 24 bit, in an untreated environment with aeration, water flow and equipment noise.</p>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+        <div class="placeholder ratio-16x9 dark" role="img" aria-label="Placeholder for preprocessing figure">
+          <span class="ph-tag">IMAGE · STEP 2</span>
+          <strong>TO BE CONTINUED – preprocessing figure goes here</strong>
+          <code>static/images/step2_preprocessing.jpg</code>
+        </div>
+        <div class="caption">
+          <h3>STFT, spectral gating, high-pass</h3>
+          <p>An STFT (Hann window, 2048 samples, hop 512) feeds spectral gating. A one-second noise profile is taken from each segment, and bins below <strong>1.5 SD</strong> are suppressed. A 5th-order zero-phase Butterworth high-pass at <strong>2048 Hz</strong> then removes pump and flow noise.</p>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+        <div class="placeholder ratio-16x9 dark" role="img" aria-label="Placeholder for matched filter figure">
+          <span class="ph-tag">IMAGE · STEP 3</span>
+          <strong>TO BE CONTINUED – matched filter + sliding window figure goes here</strong>
+          <code>static/images/step3_matched_filter.jpg</code>
+        </div>
+        <div class="caption">
+          <h3>One template, one number per event</h3>
+          <p>The cleaned signal is correlated with the bite template, so bite-like clicks add up while incoherent noise cancels out. The output is averaged to 48 Hz. A <strong>10-min window</strong> sliding every <strong>6 s</strong> then counts samples above <strong>0.01</strong>, and that count is the feeding-intensity label.</p>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+        <div class="placeholder ratio-16x9 dark" role="img" aria-label="Placeholder for regression figure">
+          <span class="ph-tag">IMAGE · STEP 4</span>
+          <strong>TO BE CONTINUED – regression validation figure goes here</strong>
+          <code>static/images/step4_regression.jpg</code>
+        </div>
+        <div class="caption">
+          <h3>Does the label make biological sense?</h3>
+          <p>The peak label of each feeding event is regressed on fish age, time of day and time since the previous feeding. XGBoost and Random Forest are tuned by grid search with 10-fold CV. Both reach an R² of about <strong>0.90</strong>, with well-behaved residuals.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="results" class="section light">
+  <svg class="wave wave-top flip" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,50 C260,10 520,80 780,40 C1040,0 1240,60 1440,30 L1440,0 L0,0 Z" />
+  </svg>
+  <div class="wrap">
+    <h2>Results</h2>
+
+    <figure class="wide">
+      <img src="static/images/fig8_seven_days.jpg" alt="Feeding intensity label over seven days with logged feedings marked" loading="lazy">
+      <figcaption><strong>Seven days of feeding intensity.</strong> Logged feedings (red dashed lines) stand out clearly: feeding events score 200–650, while background activity stays below 90. Intensity rises over the week as the juveniles grow.</figcaption>
+    </figure>
+
+    <div class="grid-2">
+      <figure>
+        <img src="static/images/fig9_single_day.jpg" alt="Feeding intensity label over a single day with three feedings" loading="lazy">
+        <figcaption><strong>A single day.</strong> Three sharp peaks match the 08:00, 12:30 and 16:30 feedings.</figcaption>
+      </figure>
+      <figure>
+        <img src="static/images/fig10_time_of_day.jpg" alt="Bar chart of normalised feeding intensity by morning, noon and evening" loading="lazy">
+        <figcaption><strong>Morning appetite.</strong> Normalized intensity is 1.00 in the morning, 0.68 at noon and 0.62 in the evening, after the overnight fast.</figcaption>
+      </figure>
+      <figure>
+        <img src="static/images/fig6_matched_filter.jpg" alt="Raw waveform compared with matched-filter output" loading="lazy">
+        <figcaption><strong>Raw waveform vs. matched-filter output.</strong> Machinery spikes that dominate the raw signal (a) disappear in the matched-filter response (b, c).</figcaption>
+      </figure>
+      <figure>
+        <img src="static/images/fig7_auc_grid.jpg" alt="Heatmap of ROC AUC across window lengths and thresholds" loading="lazy">
+        <figcaption><strong>Choosing the window.</strong> ROC-AUC peaks for 8–17 min windows and thresholds between 0.01 and 0.1.</figcaption>
+      </figure>
+    </div>
+
+    <div class="table-card">
+      <p class="table-title" id="tbl-title">Cross-validated regression performance (10-fold, mean ± SD)</p>
+      <table aria-labelledby="tbl-title">
+        <thead><tr><th>Model</th><th>R²</th><th>RMSE</th><th>MAE</th><th>95% CI for R²</th></tr></thead>
+        <tbody>
+          <tr><td>XGBoost</td><td>0.8957 ± 0.0849</td><td>0.0655 ± 0.0241</td><td>0.0425 ± 0.0184</td><td>[0.8350, 0.9564]</td></tr>
+          <tr><td>Random Forest</td><td>0.8961 ± 0.0835</td><td>0.0654 ± 0.0224</td><td>0.0425 ± 0.0193</td><td>[0.8363, 0.9558]</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="wide">
+      <!-- When ready: replace with <video controls playsinline poster="static/images/video2_poster.jpg"><source src="static/videos/video2.mp4" type="video/mp4"></video> -->
+      <div class="placeholder ratio-16x9" role="img" aria-label="Placeholder for video 2">
+        <span class="ph-tag">VIDEO 2</span>
+        <strong>TO BE CONTINUED – VIDEO 2 goes here</strong>
+        <span>Content to be decided</span>
+        <code>static/videos/video2.mp4</code>
+      </div>
+    </figure>
+    <p class="credit">Figures reproduced from Ettlinger-Levy et al. (2026) under CC BY-NC 4.0.</p>
+  </div>
+</section>
+
+<!-- ============ ABSTRACT ============ -->
+<section id="abstract" class="section light alt">
+  <div class="wrap narrow">
+    <h2>Abstract</h2>
+    <p>Accurate feed management in marine aquaculture is critical for maximizing fish growth and minimizing environmental impacts. While previous approaches have leveraged acoustic monitoring and neural network-based classification to assess feeding, these methods often lack scalability and precision for industrial deployment. This study introduces a matched-filter audio signal processing technique, informed by domain knowledge, to continuously quantify fish feeding intensity in gilthead seabream (<em>Sparus aurata</em>) aquaculture. By extracting a species-specific bite acoustic template and applying matched filtering with sliding window aggregation, we generate a robust, continuous feeding intensity label from passive acoustic recordings. Machine learning regression models (XGBoost and Random Forest) validate the approach, demonstrating that environmental and biological variables explain 89% of the variation in feeding intensity. The proposed methodology offers a simple, scalable, and cost-effective solution for real-time feed optimization and welfare monitoring in aquaculture systems. By reducing data dimensionality and enhancing sensitivity to subtle behavioral changes, this framework supports the deployment of advanced data-driven monitoring tools and paves the way for practical integration in commercial aquaculture operations.</p>
+  </div>
+</section>
+
+<!-- ============ BIBTEX ============ -->
+<section id="bibtex" class="section deep">
+  <svg class="wave wave-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,36 C300,76 560,4 860,36 C1100,62 1280,20 1440,40 L1440,0 L0,0 Z" />
+  </svg>
+  <div class="wrap narrow">
+    <h2>BibTeX</h2>
+    <div class="code-card">
+      <button class="copy" type="button" data-target="bib">Copy</button>
+<pre id="bib"><code>@article{ettlingerlevy2026optimized,
+  title   = {Optimized aquaculture feeding through matched-filter
+             audio signal processing and machine learning},
+  author  = {Ettlinger-Levy, Dror and Kendler, Shai and
+             Meiri Ashkenazi, Iris and Tal, Shay and Fishbain, Barak},
+  journal = {Computers and Electronics in Agriculture},
+  volume  = {243},
+  pages   = {111412},
+  year    = {2026},
+  doi     = {10.1016/j.compag.2026.111412}
+}</code></pre>
+    </div>
+
+    <h2 class="mt">Acknowledgements</h2>
+    <p>This research was partially funded by the Israeli Ministry of Science and Technology (grants #4348, #5543 and #6796) and the Israeli Water Authority.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 The authors · Paper: CC BY-NC 4.0 · Code: MIT</p>
+  </div>
+</footer>
+
+<script src="static/js/main.js" defer></script>
+</body>
+</html>
