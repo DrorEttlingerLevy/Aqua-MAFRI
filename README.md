@@ -2,7 +2,7 @@
 
 Code for **"Optimized aquaculture feeding through matched-filter audio signal processing and machine learning"**
 Dror Ettlinger-Levy, Shai Kendler, Iris Meiri Ashkenazi, Shay Tal, Barak Fishbain
-*Computers and Electronics in Agriculture* 243 (2026) 111412 · [Paper](https://www.sciencedirect.com/science/article/pii/S0168169926000074) · [Preprint PDF](https://fishbain.net.technion.ac.il/files/2025/07/Optimized-Aquaculture-Feeding-Through-Matched-Filter-Audio-Signal-Processing-and-Machine-Learning.pdf) · [Project page](https://drorettlingerlevy.github.io/aqua-mafri/)
+*Computers and Electronics in Agriculture* 243 (2026) 111412 · [Paper](https://www.sciencedirect.com/science/article/pii/S0168169926000074) · [Preprint PDF](https://fishbain.net.technion.ac.il/files/2025/07/Optimized-Aquaculture-Feeding-Through-Matched-Filter-Audio-Signal-Processing-and-Machine-Learning.pdf) · [Project page](https://drorettlingerlevy.github.io/Aqua-MAFRI/)
 
 A single gilthead seabream bite click is used as a matched-filter template over continuous
 hydrophone recordings. A sliding-window count of matched-filter samples above a threshold gives a
@@ -29,8 +29,8 @@ since the previous feeding with XGBoost and Random Forest regression (cross-vali
 ## Install
 
 ```bash
-git clone https://github.com/drorettlingerlevy/aqua-mafri.git
-cd aqua-mafri
+git clone https://github.com/drorettlingerlevy/Aqua-MAFRI.git
+cd Aqua-MAFRI
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
