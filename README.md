@@ -2,7 +2,7 @@
 
 Code for **"Optimized aquaculture feeding through matched-filter audio signal processing and machine learning"**
 Dror Ettlinger-Levy, Shai Kendler, Iris Meiri Ashkenazi, Shay Tal, Barak Fishbain
-*Computers and Electronics in Agriculture* 243 (2026) 111412 · [Paper](https://www.sciencedirect.com/science/article/pii/S0168169926000074) · [Preprint PDF](https://fishbain.net.technion.ac.il/files/2025/07/Optimized-Aquaculture-Feeding-Through-Matched-Filter-Audio-Signal-Processing-and-Machine-Learning.pdf) · [Project page](https://USERNAME.github.io/aqua-mafri/)
+*Computers and Electronics in Agriculture* 243 (2026) 111412 · [Paper](https://www.sciencedirect.com/science/article/pii/S0168169926000074) · [Preprint PDF](https://fishbain.net.technion.ac.il/files/2025/07/Optimized-Aquaculture-Feeding-Through-Matched-Filter-Audio-Signal-Processing-and-Machine-Learning.pdf) · [Project page](https://drorettlingerlevy.github.io/aqua-mafri/)
 
 A single gilthead seabream bite click is used as a matched-filter template over continuous
 hydrophone recordings. A sliding-window count of matched-filter samples above a threshold gives a
@@ -29,7 +29,7 @@ since the previous feeding with XGBoost and Random Forest regression (cross-vali
 ## Install
 
 ```bash
-git clone https://github.com/USERNAME/aqua-mafri.git
+git clone https://github.com/drorettlingerlevy/aqua-mafri.git
 cd aqua-mafri
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -108,27 +108,6 @@ The synthetic data only exercise the code. Their numbers are not the paper's res
 The page lives in [docs/](docs/) and is served by GitHub Pages
 (Settings → Pages → *Deploy from a branch* → `main` / `docs`). `docs/.nojekyll` disables Jekyll.
 To preview locally: `python -m http.server 8000 --directory docs`.
-
-## TODO: project page placeholders
-
-Each placeholder shows on the page as a dashed 16:9 box. Add the file at the given path, then
-replace the placeholder `<div>` with the commented-out `<video>`, `<audio>` or `<img>` tag that sits right above it in `docs/index.html`.
-
-| Section | Placeholder | Expected file |
-|---|---|---|
-| Hero | VIDEO 1: audio + matched filter (looping, muted, autoplay) | `docs/static/videos/video1_audio_matched_filter.mp4` (+ optional poster `docs/static/images/video1_poster.jpg`) |
-| Listen to a bite | Bite audio player | `docs/static/audio/bite_template.wav` |
-| Listen to a bite | Bite template waveform | `docs/static/images/bite_template_waveform.png` |
-| Pipeline, step 1 | Acquisition figure | `docs/static/images/step1_acquisition.jpg` |
-| Pipeline, step 2 | Preprocessing figure | `docs/static/images/step2_preprocessing.jpg` |
-| Pipeline, step 3 | Matched filter + sliding window figure | `docs/static/images/step3_matched_filter.jpg` |
-| Pipeline, step 4 | Regression validation figure | `docs/static/images/step4_regression.jpg` |
-| Results | VIDEO 2: to be decided | `docs/static/videos/video2.mp4` (+ optional poster `docs/static/images/video2_poster.jpg`) |
-
-Other TODOs:
-
-- Replace `USERNAME` in the Code button (`docs/index.html`) and in this README with the real GitHub path.
-- Suggested sources: `bite_template.wav` and `bite_template_waveform.png` come from `scripts/extract_template.py`; `fig5_spectrograms.jpg`, `fig6_matched_filter.jpg` and `fig10_time_of_day.jpg` in `docs/static/images/` could serve as step 2–4 images.
 
 ## Citation
 

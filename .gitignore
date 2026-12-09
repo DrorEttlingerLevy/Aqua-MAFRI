@@ -19,3 +19,7 @@ __pycache__/
 .claude/
 .vscode/
 .idea/
+
+# Bite template / kernels never go to the public repo
+*.parquet
+*.npy
