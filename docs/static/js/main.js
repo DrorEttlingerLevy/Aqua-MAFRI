@@ -68,20 +68,26 @@
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, w, h);
     const padL = 40, padR = 6, padT = 10, padB = 18;
-    const X = t => padL + (t / data.duration) * (w - padL - padR);
+    const [x0, x1] = opts.xrange;
+    const X = t => padL + ((t - x0) / (x1 - x0)) * (w - padL - padR);
     const Y = v => padT + (1 - v / opts.ymax) * (h - padT - padB);
     const ink = css('--muted'), line = css('--line'), accent = css('--accent'), signal = css('--signal');
 
+    if (opts.band) {
+      g.fillStyle = accent; g.globalAlpha = 0.08;
+      g.fillRect(X(opts.band[0]), padT, X(opts.band[1]) - X(opts.band[0]), h - padT - padB);
+      g.globalAlpha = 1;
+    }
     g.font = '11px Inter, system-ui, sans-serif'; g.fillStyle = ink; g.strokeStyle = line; g.lineWidth = 1;
     opts.ticks.forEach(v => {
       g.beginPath(); g.moveTo(padL, Y(v) + 0.5); g.lineTo(w - padR, Y(v) + 0.5); g.stroke();
       g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(opts.fmt(v), padL - 6, Y(v));
     });
-    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    for (let s = 0; s <= data.duration; s += 30) {
-      g.textAlign = s === 0 ? 'left' : s >= data.duration ? 'right' : 'center';
-      g.fillText(s === 0 ? '0 s' : s >= data.duration ? s + ' s' : String(s), X(s), h - 4);
-    }
+    g.textBaseline = 'alphabetic';
+    opts.xticks.forEach(([s, label], i, a) => {
+      g.textAlign = i === 0 && X(s) - padL < 12 ? 'left' : i === a.length - 1 && w - padR - X(s) < 12 ? 'right' : 'center';
+      g.fillText(label, X(s), h - 4);
+    });
 
     if (opts.threshold != null) {
       g.save(); g.setLineDash([4, 4]); g.strokeStyle = signal;
@@ -96,8 +102,16 @@
       }
       g.stroke(); g.globalAlpha = 1;
     };
-    draw(Infinity, ink, 0.35);
-    draw(now, accent, 1);
+    if (opts.full) {
+      draw(Infinity, accent, 1);
+      let k = 0; ys.forEach((v, i) => { if (v > ys[k]) k = i; });
+      g.fillStyle = accent; g.beginPath(); g.arc(X(xs[k]), Y(ys[k]), 3, 0, 2 * Math.PI); g.fill();
+      g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'bottom';
+      g.fillText('peak ' + ys[k], X(xs[k]), Y(ys[k]) - 5);
+    } else {
+      draw(Infinity, ink, 0.35);
+      draw(now, accent, 1);
+    }
     g.strokeStyle = signal; g.lineWidth = 1.5;
     g.beginPath(); g.moveTo(X(now), padT); g.lineTo(X(now), h - padB); g.stroke();
   }
@@ -112,8 +126,12 @@
   function render() {
     if (!data) return;
     const t = Math.min(video.currentTime || 0, data.duration);
-    plot(mfC, data.mf_t, data.mf, { ymax: data.mf_ymax, ticks: data.mf_ticks, fmt: v => v.toFixed(2), threshold: data.threshold }, t);
-    plot(idxC, data.idx_t, data.idx, { ymax: data.idx_ymax, ticks: data.idx_ticks, fmt: v => String(v) }, t);
+    const secTicks = [];
+    for (let s = 0; s <= data.duration; s += 30) secTicks.push([s, s === data.duration ? s + ' s' : String(s)]);
+    const minTicks = [];
+    for (let m = Math.ceil(data.idx_x0 / 300) * 5; m * 60 <= data.idx_x1; m += 5) minTicks.push([m * 60, m === 0 ? 'video start' : (m > 0 ? '+' : '−') + Math.abs(m) + ' min']);
+    plot(mfC, data.mf_t, data.mf, { xrange: [0, data.duration], xticks: secTicks, ymax: data.mf_ymax, ticks: data.mf_ticks, fmt: v => v.toFixed(2), threshold: data.threshold }, t);
+    plot(idxC, data.idx_t, data.idx, { xrange: [data.idx_x0, data.idx_x1], xticks: minTicks, band: [0, data.duration], full: true, ymax: data.idx_ymax, ticks: data.idx_ticks, fmt: v => String(v) }, t);
     const m = valueAt(data.mf_t, data.mf, t), k = valueAt(data.idx_t, data.idx, t);
     document.getElementById('mf-now').textContent = m == null ? '–' : m.toFixed(3);
     document.getElementById('idx-now').textContent = k == null ? '–' : String(k);
@@ -124,7 +142,6 @@
   video.addEventListener('play', () => { if (!raf) raf = requestAnimationFrame(loop); });
   ['seeked', 'timeupdate', 'loadedmetadata'].forEach(e => video.addEventListener(e, render));
   window.addEventListener('resize', render);
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
 
   fetch('static/data/demo_index.json').then(r => r.json()).then(d => { data = d; render(); if (!video.paused) loop(); });
 })();

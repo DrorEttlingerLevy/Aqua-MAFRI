@@ -60,11 +60,11 @@
         <div class="demo-chart">
           <div class="chart-label"><span>Matched-filter output (48 Hz)</span><b id="mf-now">–</b></div>
           <canvas id="mf-canvas" role="img" aria-label="Matched-filter output over the three-minute clip, with a line marking the current video time"></canvas>
-          <div class="chart-label"><span>Feeding-intensity index (10-min window)</span><b id="idx-now">–</b></div>
-          <canvas id="idx-canvas" role="img" aria-label="Feeding-intensity index over the three-minute clip, with a line marking the current video time"></canvas>
+          <div class="chart-label"><span>Feeding-intensity index (10-min window, −6 to +16 min)</span><b id="idx-now">–</b></div>
+          <canvas id="idx-canvas" role="img" aria-label="Feeding-intensity index from six minutes before to sixteen minutes after the clip starts, with the clip shaded and a line marking the current video time"></canvas>
         </div>
       </div>
-      <p class="demo-caption"><strong>One feeding event, seen, heard and measured.</strong> Three minutes from 4 November 2024, starting just before pellets are added. The strip under the video is the hydrophone spectrogram (1–16 kHz), where each bite shows as a bright vertical line. Alongside it is the output of our pipeline on the same audio: the matched-filter response and the feeding-intensity index it produces. The line moves with the video.</p>
+      <p class="demo-caption"><strong>One feeding event, seen, heard and measured.</strong> Three minutes from 4 November 2024, starting as the pellets reach the fish. The strip under the video is the hydrophone spectrogram (1–16 kHz), where each bite shows as a bright vertical line. Alongside it is the output of our pipeline on the same audio. The top chart is the matched-filter response during the clip, and the orange line moves with the video. The bottom chart is the feeding-intensity index over a longer stretch, with the clip shaded. Each index point counts bites in the 10 minutes before it, so the index climbs from about 20 to a peak of 77 roughly 6 minutes after the clip starts, then falls back once feeding stops.</p>
       <div class="table-card demo-table">
       <p class="table-title" id="tbl-title">Cross-validated regression performance (10-fold, mean ± SD)</p>
       <table aria-labelledby="tbl-title">
@@ -136,7 +136,7 @@
 
     <div class="panels">
       <article class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
-        <img class="step-img" src="static/images/video1_poster.jpg" alt="Underwater camera view of a seabream tank during feeding">
+        <img class="step-img" src="static/images/step1_feeding.jpg" alt="Underwater camera view of seabream schooling over sinking feed pellets">
         <div class="caption">
           <h3>Continuous passive acoustics</h3>
           <p>Three flow-through tanks, each holding 30 seabream, with two AS-1 hydrophones per tank. A Zoom F8n Pro recorded continuously for <strong>19 days</strong> at 48 kHz and 24 bit, in an untreated environment with aeration, water flow and equipment noise.</p>
@@ -191,10 +191,6 @@
       </figure>
     </div>
 
-    <figure class="wide">
-      <img src="static/images/fig6_matched_filter.jpg" alt="Raw waveform compared with matched-filter output" loading="lazy">
-      <figcaption><strong>Raw waveform vs. matched-filter output.</strong> Machinery spikes that dominate the raw signal (a) disappear in the matched-filter response (b, c).</figcaption>
-    </figure>
   </div>
 </section>
 
